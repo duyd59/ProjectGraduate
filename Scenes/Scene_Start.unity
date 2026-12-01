@@ -403,6 +403,7 @@ MonoBehaviour:
   - {fileID: 1556270442}
   - {fileID: 1724097077}
   ListEnums: 
+  ObjTarget: {fileID: 0}
 --- !u!1 &456369242
 GameObject:
   m_ObjectHideFlags: 0
@@ -448,7 +449,12 @@ MonoBehaviour:
   horizontal: 0
   vertical: 0
   leftMouse: 0
+  DirectionDame: 0
   rightMouse: 0
+  dig: 0
+  tab: 0
+  plant: 0
+  harvest: 0
 --- !u!4 &456369245
 Transform:
   m_ObjectHideFlags: 0

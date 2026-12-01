@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e9a354e28916ae4dab0c123ce7378b3, type: 3}
   m_Name: FarmeManager
   m_EditorClassIdentifier: 
-  Flower: 17
-  Meat: 12
-  Fur: 8
+  Flower: 0
+  Meat: 0
+  Fur: 6
   Experience: 1
   SheepCount: 6
   PigCount: 3
-  FarmeLv: 4
+  FarmeLv: 7
   MaxLv: 0
-  CurrentXP: 11.333332
-  MaxXp: 22.5
+  CurrentXP: 42.458332
+  MaxXp: 75.9375

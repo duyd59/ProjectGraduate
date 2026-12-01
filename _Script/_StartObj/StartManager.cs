@@ -8,6 +8,7 @@ public class StartManager : MyObj
 {
     [SerializeField]protected List<Transform> ListButtons;
     [SerializeField]protected List<EnumType> ListEnums;
+    [SerializeField]protected Player_ScripTble player_ScripTble;
     public override void LoadComponents()
     {
         base.LoadComponents();
@@ -37,7 +38,8 @@ public class StartManager : MyObj
         switch (type)
         {
             case EnumType.Play:
-                SceneManager.LoadScene("Scene_Village");
+                if(this.player_ScripTble.CreatP == true) SceneManager.LoadScene("Scene_Village");
+                else SceneManager.LoadScene("Scene_Play");
                 break;
             case EnumType.Options:
                 Debug.Log("Open Options");
@@ -54,6 +56,12 @@ public class StartManager : MyObj
         {
             this.ListButtons.Add(trans);
             
+        }
+
+        if(this.player_ScripTble == null)
+        {
+            string LoadPath = "_Player/Player";
+            this.player_ScripTble = Resources.Load<Player_ScripTble>(LoadPath);
         }
     }
 }

@@ -35,10 +35,14 @@ public class DameReceiver : DameManager
         if(this.playerCtl.player_ScripTble.CurrentHp <= 0) this.Isdead = true;
         else
         {
-            float DeHp = Hp - (this.playerCtl.player_ScripTble.Guard/2);
+            Debug.Log(Hp);
+            float DeHp = Hp - (this.playerCtl.player_ScripTble.Amor/2);
+            Debug.Log(DeHp);
             if(DeHp > 0)
             {
+                Debug.Log("2323");
                 this.currentHp -= DeHp;
+                this.playerCtl.player_ScripTble.CurrentHp = this.currentHp;
             }
         }
     }

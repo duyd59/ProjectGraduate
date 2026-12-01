@@ -13,15 +13,19 @@ MonoBehaviour:
   m_Name: Player
   m_EditorClassIdentifier: 
   Level: 1
+  PlayName: DuyHnu
   Coat: 1
   CurrentHp: 100
   Dmae: 1
   MaxHp: 100
-  Amor: 10
-  Xp: 0
+  Amor: 0
+  CurrentXp: -72.5
+  MaxXp: 15
   Guard: 10
   boss1: 1
   boss2: 1
   BossKey: 1
-  Meat: 18
-  HpHeal: 15
+  Meat: 3
+  HpHeal: 4
+  Multiplier: 1.5
+  BaseXp: 10

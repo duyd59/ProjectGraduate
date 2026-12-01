@@ -13,6 +13,7 @@ public class PlayerCtl : MyObj
 {
     private HashSet<Collider2D> hitTargets = new HashSet<Collider2D>();
     [SerializeField]protected LocalsaveManager LocalsaveManager;
+    [SerializeField]protected SlotCtl inventorySlot;
     [SerializeField]protected bool SecretKey;
     [SerializeField]protected DameSender dameSender;
     [SerializeField]public Player_ScripTble player_ScripTble;
@@ -29,7 +30,12 @@ public class PlayerCtl : MyObj
     private void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
+    }
 
+    public override void Awake()
+    {
+        base.Awake();
+        this.LoadJsonByPlayer();
     }
 
     private void OnDisable()
@@ -40,6 +46,16 @@ public class PlayerCtl : MyObj
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         BindCamera();
+    }
+
+    protected virtual void LoadJsonByPlayer()
+    {
+        if(this.LocalsaveManager != null)
+        {
+            PlayerSaveDate playerSaveDate = LocalsaveManager.LoadPLayerFromJson();
+            this.player_ScripTble.Meat = playerSaveDate.Meat;
+            this.player_ScripTble.HpHeal = playerSaveDate.HpHeal;
+        }
     }
 
     public override void LoadComponents()
@@ -71,6 +87,11 @@ public class PlayerCtl : MyObj
 
     protected virtual void LoadBoxcollider(){
         if(this.boxCollider2D == null) this.boxCollider2D = transform.GetComponent<BoxCollider2D>();
+        if(this.inventorySlot == null)
+        {
+            GameObject Obj = GameObject.FindGameObjectWithTag("SlotInventory");
+            this.inventorySlot = Obj.GetComponent<SlotCtl>();
+        }
     }
 
     protected virtual void LoadSpawnPlayer()
@@ -92,6 +113,7 @@ public class PlayerCtl : MyObj
         {
             string LoadPath = "_Player/Player";
             this.player_ScripTble = Resources.Load<Player_ScripTble>(LoadPath);
+            this.player_ScripTble.SetMaxXp();
         }
         if(this.LocalsaveManager == null) this.LocalsaveManager = transform.GetComponent<LocalsaveManager>();
     }
@@ -127,12 +149,35 @@ public class PlayerCtl : MyObj
                     this.Canloadscene = true;
                     this.TArgetScene = coll.transform;
                 }
-                if(!(SceneManager.GetActiveScene().name == "Scene_Tutorial"))
+                if(SceneManager.GetActiveScene().name == "Scene_Tutorial")
                 {
                     SceneManager.LoadScene(coll.name);
-
                 }
         
+            }
+
+            if(coll.name == "Scene_Boss")
+            {
+                if(SceneManager.GetActiveScene().name == "Boss1")
+                {
+                    this.SppearPos = new Vector3(-7f,11f,0f);
+                    SceneManager.LoadScene(coll.name);
+                }
+                if(SceneManager.GetActiveScene().name == "Boss2")
+                {
+                    this.SppearPos = new Vector3(5f,11f,0f);
+                    SceneManager.LoadScene(coll.name);
+                }
+                if(SceneManager.GetActiveScene().name == "FinalBoss")
+                {
+                    this.SppearPos = new Vector3(16f,10f,0f);
+                    SceneManager.LoadScene(coll.name);
+                }
+                if(SceneManager.GetActiveScene().name == "Scene_Village")
+                {
+                    this.SppearPos = new Vector3(1f,-13f,0f);
+                SceneManager.LoadScene(coll.name);
+                }
             }
             if(coll.name == "Scene_Tutorial")
             {
@@ -142,11 +187,6 @@ public class PlayerCtl : MyObj
                     SceneManager.LoadScene(coll.name);
 
                 }
-            }
-            if(coll.name == "Scene_Boss")
-            {
-                this.SppearPos = new Vector3(1f,-13f,0f);
-                SceneManager.LoadScene(coll.name);
             }
 
             if(coll.name == "Boss_1")
@@ -175,7 +215,14 @@ public class PlayerCtl : MyObj
                 SceneManager.LoadScene(coll.name);
 
             }
+
             Cmera_Target.Instance.LoadTarget(transform);
+            CanvasCameraa.Instance.LoadCameraa();
+        }
+        if (coll.gameObject.CompareTag("InvenItem"))
+        {
+            this.inventorySlot.AddSlot(coll.transform);
+            coll.gameObject.SetActive(false);
         }
     }
 

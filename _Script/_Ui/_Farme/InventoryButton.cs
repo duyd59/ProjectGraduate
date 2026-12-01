@@ -56,12 +56,14 @@ public class InventoryButton : MyObj
     {
         if(this.InvenButton != null)
         {
-            this.InvenButton.onClick.AddListener(OnInventory);
+            this.InvenButton.onClick.AddListener(OnInventoryP);
         }
     }
 
-    protected virtual void OnInventory()
+    protected virtual void OnInventoryP()
     {
+            Debug.Log("rgfdf");
+
         this.Inventory.gameObject.SetActive(true);
     }
 

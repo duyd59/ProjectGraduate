@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEditor.SearchService;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.Video;
 
@@ -20,6 +21,13 @@ public class Movement : MyObj
         this.LoadAnimator();
     }
 
+    protected virtual void OnEnable()
+    {
+        if(SceneManager.GetActiveScene().name == "Scene_Play")
+        {
+            this.enabled = false;
+        }
+    }
     protected virtual void LoadAnimator()
     {
         if(this.Ani == null) this.Ani = transform.parent.GetComponent<Animator>();

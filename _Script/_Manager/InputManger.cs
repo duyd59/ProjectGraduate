@@ -14,6 +14,10 @@ public class InputManger : MyObj
     public float Vertical => vertical;
     [SerializeField]protected bool leftMouse;
     public bool LeftMouse => leftMouse;
+    [SerializeField]protected bool skill1;
+    public bool Skill1 => skill1;
+    [SerializeField]protected bool skill2;
+    public bool Skill2 => skill2;
     [SerializeField]public bool DirectionDame = false;
     [SerializeField]protected bool rightMouse;
     public bool RightMouse => rightMouse;
@@ -46,6 +50,8 @@ public class InputManger : MyObj
         this.LoadPlant();
         this.LoadHarvesrt();
         this.LoadTab();
+        this.LoadSkill1();
+        this.LoadSkill2();
     }
 
     protected virtual void LoadUnitMovement()
@@ -107,6 +113,28 @@ public class InputManger : MyObj
         if (Input.GetKeyUp(KeyCode.X))
         {
             this.harvest = false;
+        }
+    }
+    protected virtual void LoadSkill2()
+    {
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            this.skill2 = true;
+        }
+        if (Input.GetKeyUp(KeyCode.E))
+        {
+            this.skill2 = false;
+        }
+    }
+    protected virtual void LoadSkill1()
+    {
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            this.skill1 = true;
+        }
+        if (Input.GetKeyUp(KeyCode.Q))
+        {
+            this.skill1 = false;
         }
     }
 

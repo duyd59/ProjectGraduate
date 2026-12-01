@@ -48,6 +48,11 @@ public class UIVCtl : InventoryView
             case "Meat":
                 Count = this.farme_ScipTble.Meat;
                 this.player_ScripTble.Meat += Count;
+                // PlayerSaveDate datep = new PlayerSaveDate
+                // {
+                //     Meat = Count,
+                // };
+                // this.farmeManager.LocalsaveManager.SavePlayerToJson(datep);
                 this.farme_ScipTble.Meat = 0;
                 break;
             case "Fur":
@@ -55,15 +60,26 @@ public class UIVCtl : InventoryView
                 {
                     this.player_ScripTble.Coat += 1;
                     this.farme_ScipTble.Fur -= 50;
+                //     PlayerSaveDate dateF = new PlayerSaveDate
+                //     {
+                //     Meat = Count,
+                //     HpHeal = Count/2,
+                //     };
+                // this.farmeManager.LocalsaveManager.SavePlayerToJson(dateF);
+                    
                 }
                 break;
             case "Flower":
                 Count = (this.farme_ScipTble.Flower );
                 this.player_ScripTble.HpHeal += Count/2;
                 this.farme_ScipTble.Flower -= Count;
+                // PlayerSaveDate dateFl = new PlayerSaveDate
+                // {
+                //     HpHeal = Count/2,
+                // };
+                // this.farmeManager.LocalsaveManager.SavePlayerToJson(dateFl);
                 break;
         }
-        Debug.Log("dsfsdg");
         FarmeSaveDate date = new FarmeSaveDate
         {
             Meat = this.farmeManager.farme_ScipTble.Meat,
@@ -73,5 +89,12 @@ public class UIVCtl : InventoryView
             CurretXp = this.farmeManager.farme_ScipTble.CurrentXP
         };
         this.farmeManager.LocalsaveManager.SaveToJson(date);
+
+        PlayerSaveDate datep = new PlayerSaveDate
+        {
+            Meat = this.player_ScripTble.Meat,
+            HpHeal = this.player_ScripTble.HpHeal,
+        };
+        this.farmeManager.LocalsaveManager.SavePlayerToJson(datep);
     }
 }

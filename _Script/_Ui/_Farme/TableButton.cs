@@ -18,7 +18,7 @@ public class TableButton : MyObj
         this.LoadComponent();
     }
 
-    protected virtual void Update()
+    protected virtual void Start()
     {
         this.TableByClick();
         this.TAbleByTab();

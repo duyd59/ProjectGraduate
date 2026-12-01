@@ -58,7 +58,6 @@ public class SpawnPlayer : Spawner
     {
         if(SceneManager.GetActiveScene().name == "Scene_Farme")
         {
-            Debug.Log("34345");
             Destroy(transform.gameObject);
             return;
         }
@@ -67,6 +66,8 @@ public class SpawnPlayer : Spawner
     
     public virtual void SpawnObj()
     {
+        if(SceneManager.GetActiveScene().name == "Scene_Start") return;
+        if(SceneManager.GetActiveScene().name == "Scene_Play") return;
         this.CurrentPlayer = this.ListObj[0];
         
         Vector3 Pos = this.GetPos();
